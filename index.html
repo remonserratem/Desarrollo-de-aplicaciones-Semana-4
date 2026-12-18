@@ -1,0 +1,768 @@
+html
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de Gestión de Turnos Médicos">
+
+    <title>Sistema de Gestión de Turnos Médicos</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Estilos CSS personalizados -->
+    <style>
+
+        :root {
+            --color-principal: #1769aa;
+            --color-secundario: #eaf4fc;
+            --color-oscuro: #12304a;
+            --color-texto: #444;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: var(--color-texto);
+            background-color: #f8fbff;
+            line-height: 1.6;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background-color: var(--color-principal);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: white !important;
+        }
+
+        .navbar .nav-link {
+            color: white !important;
+            margin-left: 12px;
+        }
+
+        .navbar .nav-link:hover {
+            color: #cce7ff !important;
+        }
+
+        /* INICIO */
+
+        .hero {
+            background: linear-gradient(135deg, #1769aa, #56a5dc);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 750px;
+            margin: 20px auto;
+        }
+
+        /* SECCIONES */
+
+        section {
+            padding: 65px 0;
+        }
+
+        .titulo-seccion {
+            color: var(--color-oscuro);
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .fondo-claro {
+            background-color: var(--color-secundario);
+        }
+
+        /* IMAGEN */
+
+        .imagen-nosotros {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        /* TARJETAS */
+
+        .card {
+            height: 100%;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+        }
+
+        .icono-servicio {
+            font-size: 2.5rem;
+            color: var(--color-principal);
+            margin-bottom: 15px;
+        }
+
+        /* BOTONES */
+
+        .btn-principal {
+            background-color: var(--color-principal);
+            color: white;
+            border: none;
+            padding: 11px 25px;
+            border-radius: 7px;
+        }
+
+        .btn-principal:hover {
+            background-color: var(--color-oscuro);
+            color: white;
+        }
+
+        /* FORMULARIO */
+
+        .form-control {
+            padding: 12px;
+            border-radius: 7px;
+        }
+
+        .form-control:focus {
+            border-color: var(--color-principal);
+            box-shadow: 0 0 0 0.2rem rgba(23, 105, 170, 0.15);
+        }
+
+        /* INFORMACIÓN */
+
+        .caja-informacion {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            height: 100%;
+        }
+
+        /* REPRODUCTOR DE VIDEO */
+
+        .contenedor-video {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            background-color: #000;
+        }
+
+        .contenedor-video iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background-color: var(--color-oscuro);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        footer a:hover {
+            color: #9dd4ff;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+
+            .hero {
+                padding: 70px 15px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 45px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+
+            .titulo-seccion {
+                font-size: 1.5rem;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO Y NAVEGACIÓN -->
+
+    <header>
+
+        <nav class="navbar navbar-expand-lg navbar-dark">
+
+            <div class="container">
+
+                <a class="navbar-brand" href="#inicio">
+                    <i class="bi bi-hospital"></i>
+                    Gestión Médica
+                </a>
+
+                <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menuPrincipal"
+                    aria-controls="menuPrincipal"
+                    aria-expanded="false"
+                    aria-label="Abrir menú">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+
+                    <ul class="navbar-nav ms-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#inicio">Inicio</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#nosotros">Quiénes Somos</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#servicios">Servicios</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contacto">Contacto</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main>
+
+        <!-- INICIO -->
+
+        <section class="hero" id="inicio">
+
+            <div class="container">
+
+                <h1>Sistema de Gestión de Turnos Médicos</h1>
+
+                <p>
+                    Facilitamos la organización de citas médicas para ofrecer
+                    una atención más rápida, ordenada y eficiente.
+                </p>
+
+                <a href="#contacto" class="btn btn-light btn-lg mt-3">
+                    Contáctanos
+                </a>
+
+                <a href="#servicios" class="btn btn-outline-light btn-lg mt-3 ms-2">
+                    Nuestros servicios
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- QUIÉNES SOMOS -->
+
+        <section id="nosotros" class="fondo-claro">
+
+            <div class="container">
+
+                <h2 class="titulo-seccion">¿Quiénes Somos?</h2>
+
+                <div class="row align-items-center g-4">
+
+                    <div class="col-md-6">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900"
+                            alt="Profesionales de la salud brindando atención médica"
+                            class="imagen-nosotros img-fluid">
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <h3 class="mb-3">Comprometidos con tu salud</h3>
+
+                        <p>
+                            Somos un proyecto enfocado en facilitar la gestión
+                            de turnos médicos mediante herramientas digitales.
+                            Nuestro objetivo es mejorar la organización de las
+                            citas y optimizar el tiempo de los pacientes y del
+                            personal de salud.
+                        </p>
+
+                        <p>
+                            Buscamos ofrecer una solución sencilla y accesible
+                            que permita organizar la atención médica de manera
+                            eficiente. A través de nuestro sistema, se pretende
+                            reducir los tiempos de espera, mejorar la comunicación
+                            y facilitar el acceso a los servicios de salud.
+                        </p>
+
+                        <p>
+                            Trabajamos con el propósito de contribuir a una
+                            experiencia de atención más ordenada, práctica y
+                            satisfactoria para todos los usuarios.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SERVICIOS -->
+
+        <section id="servicios">
+
+            <div class="container">
+
+                <h2 class="titulo-seccion">Nuestros Servicios</h2>
+
+                <p class="text-center mb-5">
+                    Ofrecemos diferentes opciones para facilitar la organización
+                    y gestión de la atención médica.
+                </p>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6 col-lg-4">
+
+                        <div class="card p-4 text-center">
+
+                            <i class="bi bi-calendar-check icono-servicio"></i>
+
+                            <h5>Agendamiento de citas</h5>
+
+                            <p>
+                                Permite organizar y programar turnos médicos
+                                de forma sencilla y ordenada.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+
+                        <div class="card p-4 text-center">
+
+                            <i class="bi bi-person-check icono-servicio"></i>
+
+                            <h5>Registro de pacientes</h5>
+
+                            <p>
+                                Facilita el registro de información básica
+                                de los pacientes para su atención.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+
+                        <div class="card p-4 text-center">
+
+                            <i class="bi bi-clock-history icono-servicio"></i>
+
+                            <h5>Control de horarios</h5>
+
+                            <p>
+                                Ayuda a organizar los horarios disponibles
+                                para la atención médica.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+
+                        <div class="card p-4 text-center">
+
+                            <i class="bi bi-file-medical icono-servicio"></i>
+
+                            <h5>Información médica</h5>
+
+                            <p>
+                                Permite mantener organizada la información
+                                necesaria para gestionar las citas.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+
+                        <div class="card p-4 text-center">
+
+                            <i class="bi bi-bell icono-servicio"></i>
+
+                            <h5>Recordatorio de citas</h5>
+
+                            <p>
+                                Facilita el seguimiento de los turnos
+                                y ayuda a recordar las citas programadas.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+
+                        <div class="card p-4 text-center">
+
+                            <i class="bi bi-clipboard2-pulse icono-servicio"></i>
+
+                            <h5>Atención organizada</h5>
+
+                            <p>
+                                Contribuye a mejorar la organización
+                                y el proceso de atención de los pacientes.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACTO -->
+
+        <section id="contacto" class="fondo-claro">
+
+            <div class="container">
+
+                <h2 class="titulo-seccion">Contáctanos</h2>
+
+                <div class="row g-4">
+
+                    <!-- INFORMACIÓN DE CONTACTO -->
+
+                    <div class="col-md-5">
+
+                        <div class="caja-informacion">
+
+                            <h4 class="mb-4">Información de contacto</h4>
+
+                            <p>
+                                <i class="bi bi-envelope-fill text-primary"></i>
+                                <strong>Correo:</strong>
+                                contacto@gestionmedica.com
+                            </p>
+
+                            <p>
+                                <i class="bi bi-telephone-fill text-primary"></i>
+                                <strong>Teléfono:</strong>
+                                099 123 4567
+                            </p>
+
+                            <p>
+                                <i class="bi bi-geo-alt-fill text-primary"></i>
+                                <strong>Ubicación:</strong>
+                                Guayaquil, Ecuador
+                            </p>
+
+                            <hr>
+
+                            <h5>Síguenos en redes sociales</h5>
+
+                            <a href="https://www.facebook.com/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-outline-primary me-2 mt-2">
+
+                                <i class="bi bi-facebook"></i>
+                                Facebook
+
+                            </a>
+
+                            <a href="https://www.instagram.com/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-outline-primary mt-2">
+
+                                <i class="bi bi-instagram"></i>
+                                Instagram
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <!-- FORMULARIO -->
+
+                    <div class="col-md-7">
+
+                        <div class="caja-informacion">
+
+                            <h4 class="mb-4">Envíanos un mensaje</h4>
+
+                            <form action="#" method="post">
+
+                                <div class="mb-3">
+
+                                    <label for="nombre" class="form-label">
+                                        Nombre completo
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="nombre"
+                                        name="nombre"
+                                        placeholder="Ingresa tu nombre"
+                                        required>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="correo" class="form-label">
+                                        Correo electrónico
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        class="form-control"
+                                        id="correo"
+                                        name="correo"
+                                        placeholder="ejemplo@correo.com"
+                                        required>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="asunto" class="form-label">
+                                        Asunto
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="asunto"
+                                        name="asunto"
+                                        placeholder="Escribe el asunto"
+                                        required>
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label for="mensaje" class="form-label">
+                                        Mensaje
+                                    </label>
+
+                                    <textarea
+                                        class="form-control"
+                                        id="mensaje"
+                                        name="mensaje"
+                                        rows="4"
+                                        placeholder="Escribe tu mensaje"
+                                        required></textarea>
+
+                                </div>
+
+                                <button type="submit" class="btn btn-principal">
+                                    Enviar mensaje
+                                    <i class="bi bi-send"></i>
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- INFORMACIÓN ADICIONAL -->
+
+        <section>
+
+            <div class="container">
+
+                <div class="row g-4">
+
+                    <!-- ASIDE -->
+
+                    <aside class="col-md-5">
+
+                        <div class="caja-informacion">
+
+                            <h3>
+                                <i class="bi bi-info-circle text-primary"></i>
+                                Información importante
+                            </h3>
+
+                            <p>
+                                Recuerda verificar la disponibilidad de horarios
+                                antes de programar una cita médica.
+                            </p>
+
+                            <ul>
+
+                                <li>Organiza tus citas con anticipación.</li>
+
+                                <li>Verifica los horarios disponibles.</li>
+
+                                <li>Proporciona información correcta.</li>
+
+                                <li>Llega puntualmente a tu consulta.</li>
+
+                            </ul>
+
+                        </div>
+
+                    </aside>
+
+                    <!-- ARTICLE Y VIDEO -->
+
+                    <article class="col-md-7">
+
+                        <div class="caja-informacion">
+
+                            <h3 class="mb-3">Información sobre salud</h3>
+
+                            <p>
+                                Conoce más sobre la importancia de cuidar
+                                nuestra salud y mantener buenos hábitos.
+                            </p>
+
+                            <div class="contenedor-video">
+
+                                <iframe
+                                    src="https://www.youtube.com/embed/GFSZ0R3XwPI"
+                                    title="Video informativo sobre salud"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowfullscreen>
+                                </iframe>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        <div class="container">
+
+            <h5>Sistema de Gestión de Turnos Médicos</h5>
+
+            <p>
+                Proyecto académico de Desarrollo de Aplicaciones Web.
+            </p>
+
+            <p>
+                Desarrollado por: Roxana Monserrate
+            </p>
+
+            <div class="mb-3">
+
+                <a href="#inicio">Inicio</a>
+
+                <a href="#nosotros">Quiénes Somos</a>
+
+                <a href="#servicios">Servicios</a>
+
+                <a href="#contacto">Contacto</a>
+
+            </div>
+
+            <p class="mb-0">
+                &copy; 2026 Sistema de Gestión de Turnos Médicos.
+                Todos los derechos reservados.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
